@@ -24,7 +24,7 @@ data class SearchHit(
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var rvPdfPages: RecyclerView
+    private lateinit var rvPdfPages: ZoomableRecyclerView
     private lateinit var etSearchQuery: EditText
     private lateinit var tvStatus: TextView
 

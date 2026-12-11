@@ -35,8 +35,9 @@ class PdfPageAdapter(
     override fun onBindViewHolder(holder: PageViewHolder, position: Int) {
         holder.tvPageNumber.text = "Trang ${position + 1} / ${renderer.pageCount}"
         holder.ivPage.post {
-            val targetWidth = if (holder.ivPage.width > 0) holder.ivPage.width else 1080
-            val bitmap = renderPageBitmap(position, targetWidth)
+            val viewWidth = if (holder.ivPage.width > 0) holder.ivPage.width else 1080
+            val renderWidth = (viewWidth * 1.8f).toInt()
+            val bitmap = renderPageBitmap(position, renderWidth)
             holder.ivPage.setImageBitmap(bitmap)
         }
     }
